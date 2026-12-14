@@ -1,0 +1,28 @@
+/* Tek dosyalık sürüm: uygulamanın kendi tema dosyası + gömülü Fira yazı tipleri. */
+@import "@fontsource/fira-sans/latin-400.css";
+@import "@fontsource/fira-sans/latin-500.css";
+@import "@fontsource/fira-sans/latin-600.css";
+@import "@fontsource/fira-sans/latin-700.css";
+@import "@fontsource/fira-sans/latin-ext-400.css";
+@import "@fontsource/fira-sans/latin-ext-500.css";
+@import "@fontsource/fira-sans/latin-ext-600.css";
+@import "@fontsource/fira-sans/latin-ext-700.css";
+@import "@fontsource/fira-code/latin-400.css";
+@import "@fontsource/fira-code/latin-500.css";
+@import "@fontsource/fira-code/latin-600.css";
+@import "@fontsource/fira-code/latin-ext-400.css";
+@import "@fontsource/fira-code/latin-ext-500.css";
+@import "@fontsource/fira-code/latin-ext-600.css";
+@import "@fontsource/montserrat/latin-700.css";
+@import "@fontsource/montserrat/latin-ext-700.css";
+@import "../src/app/globals.css";
+
+@source "../src";
+@source "./";
+
+/* next/font'un layout.tsx'te tanımladığı değişkenlerin karşılığı */
+:root {
+  --font-fira-sans: "Fira Sans";
+  --font-fira-code: "Fira Code";
+  --font-montserrat: "Montserrat";
+}

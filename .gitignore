@@ -1,0 +1,32 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+.next/
+out/
+build/
+/dist-standalone/
+*.tsbuildinfo
+next-env.d.ts
+
+# Ortam değişkenleri ve gizli bilgiler (.env.example hariç)
+.env
+.env*
+!.env.example
+*.pem
+*.key
+
+# next dev tarafından otomatik üretilen dosya
+AGENTS.md
+
+# Yerel araç / editör / işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vercel
+.supabase/
+
+# Kişisel notlar
+notes/
+*.local.md

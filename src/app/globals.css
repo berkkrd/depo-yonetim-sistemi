@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-fira-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, SFMono-Regular, monospace;
+  /* Marka yazısı (Montserrat 700) */
+  --font-brand: var(--font-montserrat), var(--font-fira-sans), ui-sans-serif, sans-serif;
+
+  /* Kurumsal lacivert — ana ton brand-700 = #1C478E */
+  --color-brand-50: #eef4fb;
+  --color-brand-100: #d9e6f6;
+  --color-brand-200: #b5ccec;
+  --color-brand-300: #84a8dc;
+  --color-brand-400: #4f7fc6;
+  --color-brand-500: #2c62b0;
+  --color-brand-600: #22549f;
+  --color-brand-700: #1c478e;
+  --color-brand-800: #183b75;
+  --color-brand-900: #142f5c;
+  --color-brand-950: #0c1d3b;
+
+  /* Camgöbeği vurgu — accent-400 = #00BDF2. Beyaz zeminde metin için 600/700 kullanın. */
+  --color-accent-50: #e6f8fe;
+  --color-accent-100: #c2eefc;
+  --color-accent-300: #5fd6f8;
+  --color-accent-400: #00bdf2;
+  --color-accent-500: #00a3d1;
+  --color-accent-600: #0084ab;
+  --color-accent-700: #006b8b;
+
+  /* "Depo" vurgu turuncusu — koyu lacivert zeminde büyük yazı için (≥3:1) */
+  --color-depo: #f57d27;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(11 22 48 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .input {
+    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs
+      placeholder:text-slate-400 transition-colors
+      focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none
+      disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500
+      aria-[invalid=true]:border-red-500;
+  }
+  .table-base {
+    @apply w-full border-separate border-spacing-0 text-sm;
+  }
+  .table-base thead th {
+    @apply sticky top-0 z-10 border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-slate-600 uppercase;
+  }
+  .table-base tbody td {
+    @apply border-b border-slate-100 px-3 py-2.5 align-middle;
+  }
+  .table-base tbody tr:hover td {
+    @apply bg-brand-50/40;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Açılış ekranı — koyu lacivert zemin */
+.app-splash {
+  background:
+    radial-gradient(ellipse at center, rgb(28 71 142 / 0.55) 0%, rgb(28 71 142 / 0) 60%),
+    linear-gradient(160deg, #183b75 0%, #0f2758 100%);
+}
+.app-splash-mark {
+  animation: app-splash-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.app-splash-word {
+  animation: app-splash-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+@keyframes app-splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes app-splash-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Sayım paneli — alta doğru açılış */
+.count-panel {
+  animation: count-panel-in 160ms ease-out both;
+}
+@keyframes count-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scaleY(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
